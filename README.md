@@ -16,16 +16,18 @@ How has Bremen's climate changed since 1950? An analysis of daily measurements f
 
 - **Bremen has become warmer.** The later period is 1.1 °C warmer, and hot days have almost doubled.
 - **Recent years dominate.** The eight warmest years since 1950 all fall between 2014 and 2025. 2024 was the warmest, at 11.4 °C.
-- **Frost and rain are less certain.** Their trends point downwards, but the difference between the two periods is not statistically significant.
+- **Frost and rain are less certain.** Their trends since 1950 point downwards, but the difference between the two periods is not statistically significant after correction.
 
 ## Method
 
 - **SQL:** the data is loaded into SQLite. [queries.sql](queries.sql) uses aggregation, common table expressions and window functions, including a search for the longest runs of hot days.
 - **Period comparison:** two-sided Mann-Whitney U tests, with Holm correction because five indicators are tested.
-- **Trends:** least-squares slopes. The intervals resample blocks of five years, which allows for similarity between neighbouring years.
+- **Trends:** least-squares slopes. The intervals come from a bootstrap that resamples the residuals in blocks of five years, which allows for similarity between neighbouring years.
 
-## Limitations
+## Assumptions and limitations
 
+- The Mann-Whitney test treats years as independent. Mean temperature is mildly related from year to year (correlation of the trend residuals 0.28), so its p-value is somewhat too small.
+- The trends are straight lines, although warming was not constant over the period. The trend intervals are not corrected for testing five indicators.
 - The station moved several times before settling at the airport in 1949. Trends therefore start in 1950, and earlier years are shown only as background.
 - There were also small moves within the airport, and the data is not corrected for them or for changes in instruments and surroundings.
 - This is one station. The analysis measures change and does not investigate its causes.
