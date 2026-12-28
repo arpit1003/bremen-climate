@@ -1,0 +1,142 @@
+{
+  "years": [
+    1950,
+    2025
+  ],
+  "indicators": {
+    "mean_temp": {
+      "mean_1961_1990": 9.01,
+      "mean_1996_2025": 10.12,
+      "difference": 1.11,
+      "p_holm": 3.4e-05,
+      "trend_per_decade": 0.26,
+      "trend_95": [
+        0.18,
+        0.35
+      ]
+    },
+    "summer_days": {
+      "mean_1961_1990": 23.43,
+      "mean_1996_2025": 33.8,
+      "difference": 10.37,
+      "p_holm": 0.006,
+      "trend_per_decade": 2.45,
+      "trend_95": [
+        1.37,
+        3.54
+      ]
+    },
+    "hot_days": {
+      "mean_1961_1990": 3.5,
+      "mean_1996_2025": 6.73,
+      "difference": 3.23,
+      "p_holm": 0.006,
+      "trend_per_decade": 0.86,
+      "trend_95": [
+        0.43,
+        1.3
+      ]
+    },
+    "frost_days": {
+      "mean_1961_1990": 72.97,
+      "mean_1996_2025": 62.53,
+      "difference": -10.43,
+      "p_holm": 0.1,
+      "trend_per_decade": -2.87,
+      "trend_95": [
+        -5.11,
+        -0.57
+      ]
+    },
+    "rain_mm": {
+      "mean_1961_1990": 693.76,
+      "mean_1996_2025": 667.08,
+      "difference": -26.68,
+      "p_holm": 0.1,
+      "trend_per_decade": -12.6,
+      "trend_95": [
+        -22.67,
+        -2.32
+      ]
+    }
+  },
+  "warmest_years": [
+    {
+      "place": 1,
+      "year": 2024,
+      "mean_temp": 11.42
+    },
+    {
+      "place": 2,
+      "year": 2020,
+      "mean_temp": 11.15
+    },
+    {
+      "place": 3,
+      "year": 2023,
+      "mean_temp": 11.13
+    },
+    {
+      "place": 4,
+      "year": 2018,
+      "mean_temp": 11.11
+    },
+    {
+      "place": 5,
+      "year": 2014,
+      "mean_temp": 11.06
+    },
+    {
+      "place": 6,
+      "year": 2022,
+      "mean_temp": 10.99
+    },
+    {
+      "place": 7,
+      "year": 2019,
+      "mean_temp": 10.95
+    },
+    {
+      "place": 8,
+      "year": 2025,
+      "mean_temp": 10.62
+    },
+    {
+      "place": 9,
+      "year": 2007,
+      "mean_temp": 10.56
+    },
+    {
+      "place": 10,
+      "year": 1999,
+      "mean_temp": 10.42
+    }
+  ],
+  "longest_hot_spells": [
+    {
+      "first_day": "1975-08-04",
+      "last_day": "1975-08-12",
+      "days": 9
+    },
+    {
+      "first_day": "2018-07-24",
+      "last_day": "2018-07-31",
+      "days": 8
+    },
+    {
+      "first_day": "2020-08-06",
+      "last_day": "2020-08-13",
+      "days": 8
+    },
+    {
+      "first_day": "1994-07-22",
+      "last_day": "1994-07-28",
+      "days": 7
+    },
+    {
+      "first_day": "2003-08-07",
+      "last_day": "2003-08-12",
+      "days": 6
+    }
+  ]
+}
