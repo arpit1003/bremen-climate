@@ -28,12 +28,14 @@ def queries():
 
 
 def run(con, name):
+    """Result of one named query as a DataFrame."""
     return pd.read_sql_query(queries()[name], con)
 
 
 def slope(x, y):
+    """Least-squares slope. y may hold one series per row."""
     x = x - x.mean()
-    return (x * (y - y.mean())).sum() / (x**2).sum()
+    return (y - y.mean(-1, keepdims=True)) @ x / (x @ x)
 
 
 def trend(year, y, block=5, n=5000, seed=0):
@@ -49,8 +51,7 @@ def trend(year, y, block=5, n=5000, seed=0):
     count = -(-len(y) // block)
     starts = rng.integers(0, len(y) - block + 1, (n, count))
     idx = (starts[:, :, None] + np.arange(block)).reshape(n, -1)[:, :len(y)]
-    boot = [slope(year, fit + res[i]) for i in idx]
-    lo, hi = np.percentile(boot, [2.5, 97.5])
+    lo, hi = np.percentile(slope(year, fit + res[idx]), [2.5, 97.5])
     return 10 * b, 10 * lo, 10 * hi
 
 

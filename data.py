@@ -15,6 +15,7 @@ COLUMNS = {"MESS_DATUM": "date", "TMK": "t_mean", "TXK": "t_max", "TNK": "t_min"
 
 
 def download():
+    """Fetch the historical file for station 691 (Bremen) and keep four variables."""
     listing = urlopen(URL, timeout=60).read().decode()
     name = re.search(r"tageswerte_KL_00691_\d+_\d+_hist\.zip", listing).group()
     archive = ZipFile(io.BytesIO(urlopen(URL + name, timeout=60).read()))

@@ -1,13 +1,16 @@
 """Run the queries and tests, print the results and draw the figure."""
 
 import json
+from pathlib import Path
 
 import matplotlib
+
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from analysis import database, holm, period_test, run, trend
 
+HERE = Path(__file__).parent
 NAMES = {"mean_temp": "Mean temperature (°C)", "summer_days": "Summer days (25 °C or more)",
          "hot_days": "Hot days (30 °C or more)", "frost_days": "Frost days (below 0 °C)",
          "rain_mm": "Rain (mm)"}
@@ -34,8 +37,7 @@ def main():
         table = run(con, name)
         out[name] = table.to_dict("records")
         print(table.to_string(index=False))
-    with open("results.json", "w") as f:
-        json.dump(out, f, indent=2)
+    (HERE / "results.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
     fig, axes = plt.subplots(1, 3, figsize=(13, 4), layout="constrained")
     for ax, c, colour in zip(axes, ("mean_temp", "hot_days", "frost_days"), (RED, RED, BLUE)):
@@ -48,7 +50,7 @@ def main():
         ax.set_title(f"{NAMES[c]}: {b:+.1f} per decade")
         ax.spines[["top", "right"]].set_visible(False)
     axes[0].legend(frameon=False, loc="upper left")
-    fig.savefig("results.png", dpi=150)
+    fig.savefig(HERE / "results.png", dpi=150)
 
 
 if __name__ == "__main__":
